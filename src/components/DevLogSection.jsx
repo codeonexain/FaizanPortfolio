@@ -122,7 +122,7 @@ export function DevLogSection() {
       >
         <div
           ref={trackRef}
-          className="blog-track flex h-full w-max items-start gap-8 px-[8vw] pl-[40vw] pt-[16vh] md:pl-[50vw] md:pt-[18vh] pr-[40vw] md:pr-[50vw]"
+          className="blog-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] md:pl-[50vw] pr-[40vw] md:pr-[50vw]"
         >
           {POSTS.map((post) => (
             <PostCard key={post.href} {...post} />
@@ -181,7 +181,7 @@ function PostCard({ href, title, stack, tag, image, morePosts }) {
     return (
       <Link
         href="/blog"
-        className="group font-pm flex aspect-[16/10] w-[12vw] max-w-[200px] shrink-0 rotate-180 flex-col items-center justify-center gap-4 border-4 border-foreground bg-transparent text-base font-semibold text-foreground/80 transition-colors duration-300 [writing-mode:vertical-lr] hover:bg-foreground hover:text-background md:max-w-[240px] md:text-2xl md:w-[14vw]"
+        className="group font-pm flex h-[30vh] w-[15vw] max-w-[340px] shrink-0 rotate-180 flex-col items-center justify-center gap-6 border-4 border-foreground bg-transparent text-lg font-semibold text-foreground/80 transition-colors duration-300 [writing-mode:vertical-lr] hover:bg-foreground hover:text-background md:text-3xl lg:h-[70vh]"
       >
         View All Posts
       </Link>
@@ -191,23 +191,21 @@ function PostCard({ href, title, stack, tag, image, morePosts }) {
   return (
     <Link
       href={href}
-      className="group flex h-[min(58vh,420px)] w-[70vw] max-w-[420px] shrink-0 flex-col gap-4 md:w-[32vw]"
+      className="group flex w-[70vw] max-w-[420px] shrink-0 flex-col gap-4 md:w-[32vw]"
     >
-      <div className="aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/5">
+      <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-foreground/5">
         <img
           src={image}
           alt={title}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           draggable={false}
         />
       </div>
-      <div className="flex min-h-0 flex-1 flex-col">
-        <h3 className="line-clamp-3 min-h-[4.5rem] font-pm text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-primary md:min-h-[5.25rem] md:text-2xl">
+      <div>
+        <h3 className="line-clamp-3 font-pm text-xl font-semibold leading-snug text-foreground transition-colors group-hover:text-primary md:text-2xl">
           {title}
         </h3>
-        <p className="mt-1 truncate font-poppins text-sm text-foreground/60">
-          {stack}
-        </p>
+        <p className="mt-1 font-poppins text-sm text-foreground/60">{stack}</p>
         <div className="mt-2 flex items-center gap-2 font-poppins text-sm text-foreground/80">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           {tag}
