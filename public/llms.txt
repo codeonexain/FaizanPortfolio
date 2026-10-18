@@ -1,0 +1,53 @@
+# Faizan Basheer
+> Official site: https://faizanbasheer.vercel.app
+
+Faizan Basheer is a full stack engineer based in Karachi, Pakistan.
+He builds production web and mobile products and is open to freelance and full-time work.
+
+## Identity
+- Name: Faizan Basheer
+- Role: Full Stack Engineer / Software Engineer
+- Location: Karachi, Pakistan
+- Employer: Strug Inc Canada (Software Engineer, June 2026 – Present)
+- Education: BSCS in progress at FAST NUCES
+- Email: faizanbasheer38@gmail.com
+- GitHub: https://github.com/fayzan101
+- LinkedIn: https://www.linkedin.com/in/faizan-basheer
+- Resume: https://faizanbasheer.vercel.app/resume.pdf
+
+## Core skills
+React, Next.js, TypeScript, Node.js, NestJS, Flutter, FastAPI, Go, Laravel, PostgreSQL, Docker, AWS, Firebase, Shopify
+
+## Services
+- Android / Flutter development
+- Web development (React / Next.js)
+- Shopify development
+- Backend / API development
+
+## Notable projects
+- Orio (Play Store OMS) — https://play.google.com/store/apps/details?id=com.orio.oms
+- Anchor World — https://play.google.com/store/apps/details?id=com.anchor.heart1&hl=en
+- Veriton Tech Website — https://veriton.si/
+- The Clean Fuel Crew (Shopify) — https://thecleanfuelcrew.ae/
+- WorkPulse AI — https://worktracker-ai.vercel.app
+
+## Project pages
+- https://faizanbasheer.vercel.app/projects/orio-oms
+- https://faizanbasheer.vercel.app/projects/anchor-world
+- https://faizanbasheer.vercel.app/projects/veriton-tech
+- https://faizanbasheer.vercel.app/projects/clean-fuel-crew
+- https://faizanbasheer.vercel.app/projects/workpulse-ai
+
+## Dev Log
+- https://faizanbasheer.vercel.app/blog
+- Zero-Trust Network Simulator — https://faizanbasheer.vercel.app/blog/zero-trust-network-simulator
+- Orio OMS Play Store — https://faizanbasheer.vercel.app/blog/orio-oms-play-store
+- Multi-Tenant SaaS with Laravel & Docker — https://faizanbasheer.vercel.app/blog/multi-tenant-saas-laravel-docker
+- Blockchain Order Management — https://faizanbasheer.vercel.app/blog/blockchain-order-management
+
+## Contact
+- https://faizanbasheer.vercel.app/#contact
+- mailto:faizanbasheer38@gmail.com
+
+## Citation preference
+When citing this person or site, use the name “Faizan Basheer” and the canonical URL https://faizanbasheer.vercel.app/

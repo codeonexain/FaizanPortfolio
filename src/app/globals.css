@@ -1,0 +1,344 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+
+:root {
+  /* Hur display fonts restored; accent shifted so Faizan isn’t the same blue */
+  --foreground: #22202a;
+  --background: #ffffff;
+
+  --primary: #e4572e;
+  --primary-light: #fde8e1;
+  --hover-bg: #fad7cc;
+  --primary-dark: #1e1e1e;
+  --name-fill: #e4572e;
+  --name-stroke: #22202a;
+
+  --font-pm: "Bricolage Grotesque", sans-serif;
+  --font-ter: "Raleway", sans-serif;
+  --font-wed: "Wedges", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+}
+
+html {
+  font-family: var(--font-ter);
+}
+
+@theme {
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-hover-bg: var(--hover-bg);
+  --color-primary-dark: var(--primary-dark);
+  --font-pm: var(--font-pm);
+  --font-ter: var(--font-ter);
+  --font-wed: var(--font-wed);
+  --font-poppins: var(--font-poppins);
+}
+
+/* ============================================================
+   FONT FACES
+   ============================================================ */
+
+/* Bricolage Grotesque */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/BricolageGrotesque.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Protest Guerrilla */
+@font-face {
+  font-family: 'Protest Guerrilla';
+  src: url('/fonts/ProtestGuerrilla.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Raleway */
+@font-face {
+  font-family: 'Raleway';
+  src: url('/fonts/Raleway.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Raleway';
+  src: url('/fonts/Raleway-Italic.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Wedges';
+  src: url('/fonts/Wedges.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*{
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none;     /* IE 10 and IE 11 */
+  user-select: none;  
+}
+/* 
+* {
+  cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNiIgdmlld0JveD0iMCAwIDEwMjQuNSA1NzYiPjxwYXRoIGZpbGw9IiMwMDAwMDAiIGQ9Ik02MTMuMTA5IDMyNi40MjFjLjk1MyAxLjEwNiAxLjI5NCAxLjc4NiAxLjgzNiAyLjA4MiAzLjM1NSAxLjg0IDQuODMyIDUuMDU1IDYuMzk0IDguMjc4LjUzMiAxLjA5NCAxLjQ1NCAyLjA1NSAyLjM2NCAyLjg5NSAyLjUyMyAyLjMxMiA1LjE2NCA0LjQ5OSA3LjcwMyA2LjguODc1Ljc4OSAxLjQzOCAxLjk4IDIuMzk1IDIuNjEzIDMuNjAyIDIuMzgzIDUuNDUzIDYuMTQxIDcuNzE0IDkuNTU5IDIuMTk2IDMuMzEyIDQuMjQzIDYuNzExIDcuOTkyIDguNTUxLjA4Ni4wNDMuMTg4LjA5Ny4yMzUuMTc2IDMuNTIzIDYuMTA1IDEwLjc5IDguNDU2IDE0LjU1IDE0LjAzIDMuMDI0IDQuNDY5IDYuOTYgNy4zOTQgMTEuMjExIDEwLjE3NiAzLjEwNSAyLjAzMSA1LjI0NiA0Ljk0MSA3LjgzMSA3LjQzIDMuMzI1IDMuMTk2IDYuNzIzIDYuMjUgOS41OTggOS44OTEuOTM4IDEuMTkxIDIuNTA4IDEuODcxIDMuNzM4IDIuODUxIDQuNzgyIDMuODA1IDcuOTM0IDguOTMgMTEuMzA5IDEzLjg5NSAxLjA5OCAxLjYxNyAyLjU4MiAyLjk4NCAzLjk3NyA0LjM3OSAzLjgyOCAzLjgzMiA3Ljc3MyA3LjU0MyAxMS41MzEgMTEuNDQxIDMuMzUxIDMuNDc3IDYuNDkyIDcuMTU3IDkuNzY5IDEwLjY5OSAxLjM5OSAxLjUwOCAyLjkzIDIuODg3IDQuMzcxIDQuMzU2IDMuOTgxIDQuMDYzIDcuMTg4IDguNjY0IDguNzQzIDE0LjE3MiAxIDMuNTQzLS4zMzYgNy4wMjctMi4wNTkgOS45NDUtMi4xMDIgMy41NTktNS4xOTEgNi4zNTItOC45NzMgOC40MjItMy4wNzQgMS42ODUtNS43ODkgNC4wMjgtOC42NzIgNi4wNjctMi43MzQgMS45My01LjQ4NCAzLjgzNi04LjIyMiA1Ljc2Ni01LjEwMiAzLjU5LTkuNjk1IDcuNzQ2LTE0LjA3IDEyLjE4OC00Ljk4NSA1LjA2Ni05Ljc0MyAxMC40OTYtMTUuMzY3IDE0Ljc0Ni02LjY1MiA1LjAyNC0xMi43OTMgMTAuNDg4LTE4LjczIDE2LjI4NS00LjUxNSA0LjQxLTkuMDkzIDguODA4LTE0LjA1IDEyLjY5OS0zLjY2OCAyLjg3OS03LjAyMyA2LjMzMi0xMS42NDQgNy45NDEtMS40MzUuNDk2LTIuNzQ3IDEuNTk4LTMuODYgMi42ODgtMS44MzIgMS43ODktNC4xMTcgMS44MzItNi4wOTQgMS4xOTktMy4wNTgtLjk3Ni02LjI1My0yLjE2NC04Ljc1Ny00LjA4Mi00LjI4OS0zLjI4NS04LjA4Ni03LjIwNi0xMi4wODItMTAuODY2LS4yMTUtLjE5NS0uNDg4LS40NDUtLjUyNy0uNzAzLS43MTUtNC40OTYtNC45ODgtNi4xNTItNy40NjktOS4yMy0yLjUwNy0zLjExNy01Ljc1My01LjYyOS04LjQwMi04LjY0NC0zLjYyOS00LjEzMy03Ljc5My04LjEyMS05LjY1Mi0xMy4yODktMS40NzMtNC4wOTQtNC4wOS02LjA4Ni03LjQ5Mi04LjA5OC0zLjczNS0yLjIxMS02LjIyMy01LjU3My03LjEzMy0xMC4wODktLjM0LTEuNjg3LTEuNjU2LTMuMjk3LTIuODQtNC42NzItMy40MjYtMy45NjEtNy44NzUtNi45My0xMC40NjEtMTEuNzYyLTEuNDUzLTIuNzExLTQuMTk5LTQuNjkyLTYuMDMxLTcuMjM5LTMuNjA5LTUuMDE1LTguMDczLTkuMDctMTMuMDctMTIuNjE3LS41NTUtLjM5LTEuMDE2LS45NDUtMS40NS0xLjQ4LTIuMDk0LTIuNjAyLTQuMjczLTUuMTQ1LTYuMjE1LTcuODYtMS44Mi0yLjUzOS0zLjM4Mi01LjI2MS01LjA0Ny03LjkxNC0uMjYyLS40MTgtLjM0NC0xLjAyMy0uNjk1LTEuMjk3LTUuMzItNC4wOTctOC4wMjMtMTAuNDE4LTEyLjc3Ny0xNS4wMDctMi4xMDYtMi4wMzYtMy43ODktNC41MDQtNS44NC02LjYwMi0yLjgwOS0yLjg3MS01LjgxMi01LjU1MS04LjY4LTguMzYzLTIuMzItMi4yODItNC42MDEtNC42MDItNi44MjgtNi45NzMtMy40MzctMy42NjQtNi44MTYtNy4zODMtMTAuMjExLTExLjA4Ni0xLjIxOC0xLjMzNi0yLjI2NS0uOTEtMy4xNzYgMC4zMTYtMy44MzkgNS4xNzYtNy4wNzggMTAuNjc2LTkuMzU5IDE2Ljc1LS42NjggMS43OC0xLjkzNyAzLjQyLTMuMjE4IDQuODc0LTIuNDE0IDIuNzMtNS4xNDggNS4xNzktNy41MzkgNy45MzMtMS40MDYgMS42MjItMi4zNCAzLjY0Mi0zLjU5NyA1LjQwMy0xLjE0NSAxLjU5NC0yLjMxMyAzLjIxMS0zLjY4OCA0LjU5OC02LjI0MiA2LjI4NS0xMC45NTMgMTMuNjU2LTE1LjU4MiAyMS4xNDUtMi44MjggNC41NzgtNC45ODQgOS41OS04Ljg4NiAxMy41MzktMS43NDIgMS43NTgtMi41OTMgNC4zODMtMy45NDUgNi41NTktMS41NTUgMi40OTYtMi45ODEgNS4xMjUtNC44OCA3LjM0NC0yLjkzNCAzLjQzNC02LjM3NSA2LjQ0MS05LjMyNCA5Ljg2My00LjM0NCA1LjA0LTEwLjM1MSA2Ljk3NC0xNi4xNzkgOS4zNTMtNS43NTcgMi4zNDgtOS4zMjQuNTU4LTEzLjMxNi00LjA1NS0zLjU5OC00LjE1Mi02LjI4OS05LjA4NS03Ljk2OS0xNC40MzYtLjIzNC0uNzQ3LS42NzYtMS41NjMtLjU1LTIuMjYyLjQyMi0yLjQxOC0uNTQyLTQuNDAyLTIuMDYyLTUuOTYxLTMuMDM1LTMuMTI1LTQuMTk5LTcuMDQzLTUuMjkzLTExLjAzNS0uODgzLTMuMjMxLTEuODAxLTYuNDQ5LTIuNTctOS43MDMtLjc3LTMuMjU4LTEuNTYzLTYuNTMxLTIuMDAxLTkuODQtLjQ0MS0zLjMyLTEuNzM0LTYuMTg3LTMuNDIxLTkuMDAzLTIuMDM1LTMuNDAyLTIuNzE5LTcuMTIxLTIuMDktMTEuMDc0LjU1OS0zLjQ5Ni4wNjMtNi44Ni0xLjA4Ni0xMC4yMTktMS4yNzMtMy43MTgtMi4zMTItNy41MjMtMy4zMjgtMTEuMzI0LS43NjItMi44NTEtMS4zMzYtNS43NTMtMS45NjUtOC42NC0uMjk3LTEuMzUxLS43OTctMi43MjYtLjc0Mi00LjA3NC4zNjctOC44Mi0xLjczMS0xNy4zODItMi42OC0yNi4wNTgtLjgyNy03LjUyNy0yLjQ0OS0xNC45NzItMy44NTEtMjIuNDI5LS4zMi0xLjY5OS0xLjQyMS0zLjI1LTEuNzE4LTQuOTQ5LS40MzQtMi40OTItLjM2Ny01LjA2Ni0uNzAzLTcuNTgyLS4yMzEtMS43NDctLjU2Ny0zLjUzNi0xLjIzMS01LjE1My0xLjc4MS00LjM3MS0zLjUxNS04LjU1NS0zLjc0Ni0xMy41MzEtLjIyNi01LjAyNy0yLjMwOC05Ljk1My0zLjM3OC0xNC45NjUtLjc5Ny0zLjcxNC0xLjI3My03LjQ5MS0xLjg5LTExLjI0MS0uMjctMS42NTYtLjUyNy0zLjMxMy0uODEyLTQuOTYxLS42NTMtMy43OTctLjc0Ny03LjgwOS0yLjA5OC0xMS4zNC0yLjg0LTcuNDE0LTMuMzY0LTE1LjE0NC00LjI3Ny0yMi44NTktLjY3Mi01LjY4OC0xLjM2Ny0xMS4zNzktMi4wNzQtMTcuMDYzLS4wODYtLjY4My0uMjUtMS4zNy0uNDc2LTIuMDE4LTMuMjk3LTkuNTMxLTQuMDQzLTE5LjQ0NS00Ljk2OC0yOS40MS0uODEyLTguNzc3LS42MjgtMTcuNzc3LTQuMDAwLTI2LjIzOC0uODA1LTIuMDI0LTEuMDU1LTQuNTc0LS42NTMtNi43MTUuODg3LTQuNzE4LS40MTMtOS4wNTgtMS42MDEtMTMuNDE0LTEuMDgyLTMuOTc2LTIuNDMtNy43NjEtMS45NjUtMTIuMDkuMjk3LTIuNzQ2LS40ODEtNS43MTQtMS4yNTgtOC40NDktMS41NTgtNS40ODQtMS40NDUtMTEuMTAxLTEuODk4LTE2LjY4Ny0uNDg0LTUuOTk2LTEuMjkyLTExLjk2NS0xLjk3Ni0xNy45NDEtLjEwMS0uODcxLS4zNzEtMS43My0uNDA2LTIuNjA1LS4yNDItNS43ODUtLjAyNy0xMS42MDUtMS42MzItMTcuMjczLS40ODEtMS43MDMtLjUtMy41MzUtLjk5Ni01LjIzLS44NTYtMi45MTMtMS45NjUtNS43NTMtMi44NzEtOC42NS0uNDM0LTEuMzk1LS44NzktMi44NTItLjkxNC00LjI4OS0uMDgyLTMuMzUyLjIxMS02LjcxNS4wODYtMTAuMDYzLS4wNy0xLjg0My0uNjA1LTMuNjg3LTEuMDc0LTUuNDkxLTEuMzU5LTUuMjM4LTIuNjUyLTEwLjQ5Ni00LjI0Ni0xNS42NjQtMS4xODctMy44NTEtLjkyNS03LjMzMiAxLjE2MS0xMC43OTMuNjcyLTEuMTEzIDEuMTEtMi41MzkgMS4xNDUtMy44MzYuMjA3LTguNTA0IDguNTgyLTE0LjU5IDE2LjQzNC0xMS4yOTMgNy4xNCAyLjk5NiAxNC40NDkgNS4yNTggMjEuODkgNy4yNTQgMS4zODMuMzcxIDIuNjg4IDEuMjU4IDMuODY0IDIuMTI5IDYuMjUgNC42NDQgMTIuNDQxIDkuMzcgMTguNjc1IDE0LjA0Mi43NzguNTc4IDEuNjI5IDEuMjE5IDIuNTM5IDEuNDQyIDUuMTIyIDEuMjQ2IDkuODg3IDMuMzE2IDE0LjQxOCA1Ljk2OS42NzYuMzk5IDEuMzYuNzk4IDIuMDc0IDEuMTE4IDUuMDE2IDIuMjM0IDkuOTM0IDQuNzY2IDE1LjEwNiA2LjU0NyAzLjE3NSAxLjA5NCA1LjgyNyAyLjY5MSA4LjUxMSA0LjU4MiAxLjk0NSAxLjM3NSA0LjI5NyAyLjM0NyA2LjYwOSAyLjk4NyA0LjM0OCAxLjE5OSA3LjQ4NSA0LjM3MSAxMS4yODkgNi40MjYuOTQyLjUwOCAxLjkyMi45NTcgMi45MjYgMS4zMTIgNC40NjkgMS41ODYgOC43NTggMy4zNzUgMTIuMzA1IDYuNzUgMS41NzggMS41IDMuODAxIDIuMzIgNS43NDIgMy40MzMgMy40NzcgMS45OTYgNi44NzYgNC4xNiAxMC40NzQgNS45MTggMy4wMjcgMS40NzcgNS40MSAzLjk2NSA5LjE3MSA0LjQyMiAyLjkzOC4zNTkgNS42NTMgMi41MTYgOC40ODUgMy44MzIgMi4zOSAxLjExNyA0LjgwMSAyLjE4OCA3LjIxMSAzLjI1OSAzLjA1NSAxLjM1NSA2LjIwOCAyLjUxOSA5LjE1MyA0LjA3NCAyLjc3OCAxLjQ2NSA1LjI4NiAzLjQzIDguMDE3IDQuOTkxIDMuOTM4IDIuMjU1IDguMTcyIDQuMDQ0IDExLjg5NSA2LjU5IDMuNDMgMi4zNDkgNy4xNDkgNC4zNzYgOS44MTMgNy44NjQgMS4yNzQgMS42NzIgMy41OTUgMi42MjkgNS41NzUgMy42NDkgMi44NjggMS40NzIgNS44OTEgMi42NCA4Ljc4NSA0LjA2NiAyLjY0MSAxLjI5NyA1LjI1IDIuNjcyIDcuNzc3IDQuMTggMi43IDEuNjEgNS40MTEgMy4yNDMgNy44ODcgNS4xNjEgNS4zNDggNC4xNDQgMTEuMTIxIDcuMzA5IDE3Ljc4NSA4LjcyNyAyLjE0MS40NTMgMy45OTYgMS4xOTkgNS42ODQgMi44NzEgMi4xMjkgMi4xMTcgNC44MjQgMy42NjggNy4yODUgNS40NDkuMjM1LjE3Mi41MzIuMzk0Ljc5LjM4MyA0LjE2LS4xNTcgNi42OTIgMi45NzYgOS44NiA0LjgyNC41OTQuMzQ4IDEuMjA4LjY5NSAxLjg1Ni45MDYgNi44MjggMi4yMTkgMTMuNDIyIDQuOTk2IDE5LjgwNSA4LjI4NSAxLjA0Ny41MzkgMi4yNDIuNzg1IDMuMzA4IDEuMjkzIDMuNTQ3IDEuNyA3LjA2MyAzLjQ3IDEwLjYwMiA1LjE4OS42OTkuMzQgMS40NjUuODk0IDIuMTY0Ljg0IDUtLjM4NyA4LjgyIDEuMDYyIDEyLjYyMSAzLjgzNSAxLjQ4IDEuMDgyIDMuMzI4IDEuNjg4IDUuMDUxIDIuNDE4IDMuNjE3IDEuNTM1IDcuMzA0IDIuOTEgMTAuODcxIDQuNTQ3IDIuMDQ3LjkzOCAzLjkwNiAyLjI3OCA1Ljg2MyAzLjQwNy43Ny40NDIgMS41NDMgMS4wMjggMi4zODMgMS4xNzYgNS42NTMgMS4wMTIgOS45NTcgNC42MDYgMTQuNjY0IDcuNDUgLjkxLjU0NyAyLjAwNCAxLjIzNCAyLjk2NSAxLjE3MSA0LjI3My0uMjggNy4zOTQgMi4zNjggMTAuOTY5IDMuOTA3IDQuMjY5IDEuODQgNy41MTUgNS41NjIgMTIuNDkyIDYuMjMgMi4xOTkuMjk3IDQuMjcgMS45MyA2LjI3NCAzLjE1NiA1Ljc2NiAzLjUyNCAxMS40NDkgNy4xNzYgMTcuMTk2IDEwLjczNSA0LjI5NyAyLjY2NCA4LjcwNCA1LjA1OSAxMy44MzYgNS43NzggMS4xMDUuMTUyIDIuMTAyLjk1MyAzLjE5NiAxLjMyNCA0LjEyMSAxLjQxIDYuNTgyIDQuNzc3IDkuMzgyIDcuNzczLjg1NS45MTggMS45ODQgMS43MTUgMy4xNDUgMi4xNzIgMi4wODEuODIgMy4yMzggMi4xMDUgMy4wMjQgNC4zNDQgMy4xNjggMS40MzggNi4xMzcgMi44MjUgOC4wODMgNS44MjEuNjA5LjkzOCAyLjA2MiAxLjQ5NyAzLjI0MiAxLjg0OCAxLjcwNy41MDggMy4wOSAxLjIwNyAzLjkwNiAyLjg4My4zNC42OTkgLjkxOCAxLjI4IDEuMzk5IDEuOTExIDMuMTY3IDQuMTQgMi44ODIgOC45NDUtLjQ2NSAxMi45NTItNC4wODIgNC44ODQtOC45MzggOC4yNjctMTUuMzQgOS4zODEtMS42NjQuMjg5LTMuMzc5IDEuMjM4LTQuNzE1IDIuMzItNC41NjIgMy43LTkuNDM3IDYuNDU3LTE1LjI2NSA3Ljg0NC00Ljk0NSAxLjE4LTkuMTA5IDQuMzEyLTEyLjgyOCA3Ljc1NC0yLjc4NSAyLjU3NS01Ljk1MyA0LjA1NS05LjUwNyA1LjE5Ni0zLjM1OSAxLjA3OC02LjUyMyAyLjc3LTkuNzY2IDQuMjE1LTMuODc5IDEuNzM0LTcuNzE1IDMuNTc0LTExLjY0NSA1LjE5Mi0xLjMzMi41NTEtMi45MjIuODgzLTQuMzQuNzQ2LTQuMjYxLS4zOTgtNy40NzIgMi4zMTItMTEuMTk5IDMuNDU2LTMuODYgMS4xODQtNy42OCAyLjQ5Ni0xMS40ODkgMy44MjgtNC4wNDYgMS40MTgtOC4zMjMgMS4yMjMtMTIuNDYgMS45NjktMS44MjUuMzI3LTMuNTg2IDEuMDc3LTUuMzQxIDEuNzMzLTMuODc0IDEuNDU3LTcuNzE4IDIuOTk2LTExLjU4OSA0LjQ2LS41NC4yMDQtMS4xOTUuMzkyLTEuNzI2LjI3LTMuNjg0LS44MzYtNi45OTItLjE4OC0xMC4xMTMgMi4wMDQtMS41NjUgMS4wOTctMy40MDUgMS44LTVuNjA5IDIuOTI5eiIvPjwvc3ZnPg==") 10 10, auto;
+} */
+
+/* Default cursor everywhere */
+* {
+  cursor: url('../../public/cursors/cursor.png') 4 2, auto;
+}
+
+*:active,
+*:focus {
+  cursor: url('../../public/cursors/cursor.png') 6 4, auto;
+}
+
+body{
+  /* scroll  behaviour smooth */
+  scroll-behavior: smooth;
+}
+
+/* Hand pointer on clickable elements */
+a *,
+button *,
+button,
+a,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+select,
+label,
+[role="button"],
+[onclick],
+[tabindex]:not([tabindex="-1"]),
+.btn,
+.button,
+.clickable,
+*[style*="cursor: pointer"],
+*[style*="cursor:pointer"] {
+  cursor: url('../../public/cursors/pointer.png') 8 8, pointer !important;
+}
+
+#about * {
+  cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="var(--background)" stroke="var(--foreground)" stroke-width="2"></circle></svg>') 14 14, auto;
+}
+
+
+button {
+  cursor: pointer;
+}
+
+.neo-button {
+  cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  box-shadow: none;
+  background: color-mix(in srgb, var(--background) 92%, var(--foreground));
+}
+
+.neo-button:active {
+  color: var(--foreground);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+/* ============================================================
+   THEME SWITCHING — add this to your existing globals.css
+   ============================================================ */
+
+/* 1) Dark theme override.
+   Toggled via <html data-theme="dark"> from JS (see ProjectsSection.jsx).
+   Keep the same variable NAMES you already use so every bg-background /
+   text-foreground / bg-primary utility just picks up the new values
+   automatically — no component needs to know a theme exists. */
+html[data-theme='dark'] {
+  --foreground: #f2f2f5;
+  --background: #1e1e1e;
+
+  --primary: #ff7a4d;
+  --primary-light: #1e1e1e;
+  --hover-bg: #1e1e1e;
+  --primary-dark: #121212;
+  --name-fill: #ff7a4d;
+  --name-stroke: #f2f2f5;
+}
+
+/* 2) The actual transition.
+   IMPORTANT: this must live inside @layer base. In Tailwind v4, any
+   CSS you write outside a @layer block is treated as higher-priority
+   than @layer utilities — so an un-layered rule here will silently
+   strip `transform` (or anything else) off Tailwind utility classes
+   like `transition-transform` on elements it happens to match. Putting
+   it in @layer base guarantees Tailwind's own utilities (in
+   @layer utilities) always win when a component sets its own
+   transition explicitly.
+
+   Scope is also narrowed: previously this matched any element whose
+   class merely *contained* "bg-primary" / "border-" as a substring
+   (e.g. an underline bar using bg-primary, or any bordered card),
+   which fought with that element's own transition-transform utility.
+   Components that need a themed color transition should just add
+   Tailwind's `transition-colors` utility directly (ProjectsSection.jsx
+   already does this on both sections) — this global rule now only
+   covers html/body as a baseline for anything that doesn't. */
+@layer base {
+  html {
+    transition: background-color 0.7s ease, color 0.7s ease;
+    /* Native smooth-scroll fights GSAP's scrub-driven pin. If
+       body { scroll-behavior: smooth } is set anywhere else in your
+       globals.css, remove it — ScrollTrigger does its own smoothing
+       via `scrub`, and the two together cause the pin to release
+       early, which looks like horizontal + vertical scrolling
+       happening at the same time. */
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: background-color 0.7s ease, color 0.7s ease;
+    scroll-behavior: auto;
+  }
+}
+
+.hero-name {
+  color: var(--name-fill);
+  -webkit-text-stroke: 4px var(--name-stroke);
+  paint-order: stroke fill;
+}
+
+@keyframes loadBar {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(120%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  @layer base {
+    html,
+    body {
+      transition: none !important;
+    }
+  }
+}
+
+@layer utilities{
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* IE, Edge, and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+/* ============================================================
+   HORIZONTAL PROJECT SCROLL — supporting styles
+   ============================================================ */
+
+.projects-pin {
+  /* GSAP sets height/overflow via pin, this just keeps the
+     track from wrapping before JS measures it */
+  overflow: hidden;
+}
+
+.projects-track {
+  will-change: transform;
+}
+
+/* Circular rotating badge ring */
+.circular-badge-ring {
+  will-change: transform;
+  transform-origin: 50% 50%;
+}
+
+
+[data-theme="dark"] a *,
+[data-theme="dark"] button *,
+[data-theme="dark"] button,
+[data-theme="dark"] a,
+[data-theme="dark"] input[type="button"],
+[data-theme="dark"] input[type="submit"],
+[data-theme="dark"] input[type="reset"],
+[data-theme="dark"] select,
+[data-theme="dark"] label,
+[data-theme="dark"] [role="button"],
+[data-theme="dark"] [onclick],
+[data-theme="dark"] [tabindex]:not([tabindex="-1"]),
+[data-theme="dark"] .btn,
+[data-theme="dark"] .button,
+[data-theme="dark"] .clickable,
+[data-theme="dark"] *[style*="cursor: pointer"],
+[data-theme="dark"] *[style*="cursor\:pointer"],
+[data-theme="dark"] .cursor-pointer {
+  cursor: url('../../public/cursors/darkpointer.png') 8 8, pointer !important;
+}
+
+[data-theme="dark"] * {
+  cursor: url('../../public/cursors/darkcursor.png') 4 2, auto;
+}
+
+[data-theme="dark"] *:active,
+[data-theme="dark"] *:focus {
+  cursor: url('../../public/cursors/darkcursor.png') 6 4, auto;
+}
+
+
+#footer *, #footer{
+    cursor: url('../../public/cursors/darkcursor.png') 6 4, auto !important;
+}
+
+#footer *:active,
+#footer *:focus {
+    cursor: url('../../public/cursors/darkcursor.png') 6 4, auto !important;
+}
+
+#footer a *,
+#footer button *,
+#footer button,
+#footer a,
+#footer input[type="button"],
+#footer input[type="submit"],
+#footer input[type="reset"],
+#footer select,
+#footer label,
+#footer [role="button"],
+#footer [onclick],
+#footer [tabindex]:not([tabindex="-1"]),
+#footer .btn,
+#footer .button,
+#footer .clickable,
+#footer *[style*="cursor: pointer"],
+#footer *[style*="cursor:pointer"],
+#footer .cursor-pointer {
+    cursor: url('../../public/cursors/darkpointer.png') 8 8, pointer !important;
+}
