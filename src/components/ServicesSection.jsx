@@ -94,7 +94,7 @@ export function ServicesSection() {
         <div className="sticky top-0 h-screen overflow-hidden">
           <div
             ref={trackRef}
-            className="services-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] pr-[40vw] md:pl-[50vw] md:pr-[50vw] will-change-transform"
+            className="services-track flex h-full w-max items-center gap-6 px-[6vw] pl-[28vw] pr-[28vw] will-change-transform md:gap-8 md:pl-[36vw] md:pr-[36vw]"
           >
             {SERVICES.map((service) => (
               <ServiceCard key={service.title} {...service} />
@@ -174,29 +174,29 @@ function CircularBadge({ ringRef }) {
 
 function ServiceCard({ title, description, stack, tag, icon: Icon, color }) {
   return (
-    <article className="group flex w-[85vw] max-w-[640px] shrink-0 flex-col gap-6 md:w-[46vw]">
+    <article className="group flex w-[68vw] max-w-[380px] shrink-0 flex-col gap-4 md:w-[28vw] md:max-w-[400px]">
       <div
-        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 transition-transform duration-500 group-hover:scale-[1.02]"
+        className="relative flex aspect-[16/11] items-center justify-center overflow-hidden rounded-2xl border border-foreground/10 transition-transform duration-500 group-hover:scale-[1.02]"
         style={{
           background: `linear-gradient(145deg, color-mix(in srgb, ${color} 18%, var(--background)), var(--background))`,
         }}
       >
         <div
-          className="flex h-24 w-24 items-center justify-center rounded-3xl border border-foreground/10 bg-background shadow-sm md:h-28 md:w-28"
+          className="flex h-16 w-16 items-center justify-center rounded-2xl border border-foreground/10 bg-background shadow-sm md:h-20 md:w-20"
           style={{ color }}
         >
-          <Icon className="h-12 w-12 md:h-14 md:w-14" aria-hidden />
+          <Icon className="h-8 w-8 md:h-10 md:w-10" aria-hidden />
         </div>
       </div>
       <div>
-        <h3 className="font-pm text-2xl font-semibold text-foreground transition-colors group-hover:text-primary">
+        <h3 className="font-pm text-xl font-semibold text-foreground transition-colors group-hover:text-primary md:text-2xl">
           {title}
         </h3>
         <p className="mt-1 font-poppins text-sm text-foreground/60">{stack}</p>
-        <p className="mt-3 max-w-lg font-poppins text-sm leading-relaxed text-foreground/65">
+        <p className="mt-2 line-clamp-3 max-w-md font-poppins text-sm leading-relaxed text-foreground/65">
           {description}
         </p>
-        <div className="mt-3 flex items-center gap-2 font-poppins text-sm text-foreground/80">
+        <div className="mt-2 flex items-center gap-2 font-poppins text-sm text-foreground/80">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           {tag}
         </div>

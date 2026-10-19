@@ -212,9 +212,16 @@ html[data-theme='dark'] {
   color: var(--name-fill);
   -webkit-text-stroke: 4px var(--name-stroke);
   paint-order: stroke fill;
-  /* Reserve line box so font swap doesn't shove neighbors */
-  min-height: 0.85em;
-  content-visibility: auto;
+  /* Wedges + stroke extend past the em-box — don't clip */
+  line-height: 1.15;
+  overflow: visible;
+  padding-block: 0.12em 0.06em;
+}
+
+.hero-name > span {
+  overflow: visible;
+  display: inline-block;
+  padding-top: 0.06em;
 }
 
 @keyframes loadBar {

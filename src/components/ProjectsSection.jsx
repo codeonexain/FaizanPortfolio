@@ -56,7 +56,7 @@ export function ProjectsSection() {
         <div className="sticky top-0 h-screen overflow-hidden">
           <div
             ref={trackRef}
-            className="projects-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] pr-[40vw] md:pl-[50vw] md:pr-[50vw] will-change-transform"
+            className="projects-track flex h-full w-max items-center gap-8 px-[6vw] pl-[28vw] pr-[28vw] will-change-transform md:gap-10 md:pl-[36vw] md:pr-[36vw]"
           >
             {PROJECTS.map((p) => (
               <ProjectCard key={p.slug} {...p} />
@@ -122,15 +122,15 @@ function ProjectCard({ slug, title, stack, tag, image, moreProjects }) {
   ) : (
     <Link
       href={`/projects/${slug}`}
-      className="group flex w-[85vw] max-w-[640px] shrink-0 flex-col gap-6 md:w-[46vw]"
+      className="group flex w-[72vw] max-w-[520px] shrink-0 flex-col gap-5 md:w-[38vw]"
     >
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-foreground/10 bg-white">
         <img
           src={image}
           alt={title}
           width={1280}
           height={800}
-          className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          className="h-auto w-full object-contain object-left transition-transform duration-500 group-hover:scale-[1.02]"
           draggable={false}
         />
       </div>

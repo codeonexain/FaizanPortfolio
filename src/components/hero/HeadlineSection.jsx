@@ -218,7 +218,7 @@ export function HeadlineSection() {
       variants={container}
       initial="hidden"
       animate="show"
-      className="order-1 flex flex-col items-center text-center lg:order-2 gap-8"
+      className="order-1 flex flex-col items-center gap-6 overflow-visible text-center lg:order-2 sm:gap-8"
     >
       {/* <AvailabilityBadge /> */}
 
@@ -231,14 +231,14 @@ export function HeadlineSection() {
 
       <motion.h1
         variants={fadeUpInstant}
-        className="hero-name -mt-2 select-none font-wed text-[6rem] sm:text-[8rem] md:text-[12.5rem] z-0 font-black leading-[0.85] [paint-order:stroke_fill]"
+        className="hero-name relative z-0 select-none overflow-visible font-wed text-[5.5rem] font-black sm:text-[7.5rem] md:text-[11.5rem]"
       >
         <AnimatedText text="FAIZAN" mouseFollow={true} />
       </motion.h1>
 
       <motion.h2
         variants={fadeUp}
-        className={`-mt-2 text-2xl font-wed font-black tracking-wide sm:text-3xl md:text-4xl z-10 ${hollowText}`}
+        className={`z-10 mt-1 text-2xl font-wed font-black tracking-wide sm:text-3xl md:text-4xl ${hollowText}`}
       >
         <ScrollingText texts={scrollingTexts} delay={4000} />
       </motion.h2>
