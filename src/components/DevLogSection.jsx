@@ -3,10 +3,8 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 
 const POSTS = [
   {
@@ -40,52 +38,17 @@ const POSTS = [
 ];
 
 export function DevLogSection() {
-  const pinRef = useRef(null);
-  const trackRef = useRef(null);
   const ringRef = useRef(null);
+  const { sectionRef, trackRef } = useHorizontalScroll("blog-horizontal");
 
-  useGSAP(
-    () => {
-      const track = trackRef.current;
-      const pin = pinRef.current;
-
-      gsap.to(ringRef.current, {
-        rotate: 360,
-        duration: 20,
-        repeat: -1,
-        ease: "none",
-      });
-
-      const getScrollDistance = () =>
-        Math.max(track.scrollWidth - window.innerWidth, 0);
-
-      gsap.to(track, {
-        x: () => -getScrollDistance(),
-        ease: "none",
-        scrollTrigger: {
-          id: "blog-horizontal",
-          trigger: pin,
-          start: "top top",
-          end: () => `+=${getScrollDistance()}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      const imgs = Array.from(track.querySelectorAll("img"));
-      const refresh = () => ScrollTrigger.refresh();
-      imgs.forEach((img) => {
-        if (!img.complete) img.addEventListener("load", refresh, { once: true });
-      });
-      window.addEventListener("load", refresh);
-
-      return () => window.removeEventListener("load", refresh);
-    },
-    { scope: pinRef }
-  );
+  useGSAP(() => {
+    gsap.to(ringRef.current, {
+      rotate: 360,
+      duration: 20,
+      repeat: -1,
+      ease: "none",
+    });
+  }, []);
 
   return (
     <>
@@ -117,17 +80,19 @@ export function DevLogSection() {
       </section>
 
       <section
-        ref={pinRef}
-        className="blog-pin relative h-screen overflow-hidden bg-background transition-colors duration-300"
+        ref={sectionRef}
+        className="blog-scroll relative min-h-[200vh] bg-background transition-colors duration-300"
       >
-        <div
-          ref={trackRef}
-          className="blog-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] md:pl-[50vw] pr-[40vw] md:pr-[50vw]"
-        >
-          {POSTS.map((post) => (
-            <PostCard key={post.href} {...post} />
-          ))}
-          <PostCard morePosts />
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <div
+            ref={trackRef}
+            className="blog-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] pr-[40vw] md:pl-[50vw] md:pr-[50vw] will-change-transform"
+          >
+            {POSTS.map((post) => (
+              <PostCard key={post.href} {...post} />
+            ))}
+            <PostCard morePosts />
+          </div>
         </div>
       </section>
     </>
@@ -197,6 +162,8 @@ function PostCard({ href, title, stack, tag, image, morePosts }) {
         <img
           src={image}
           alt={title}
+          width={840}
+          height={525}
           className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           draggable={false}
         />

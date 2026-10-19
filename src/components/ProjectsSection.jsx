@@ -3,64 +3,29 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { PROJECTS } from "@/lib/projects";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 
 export function ProjectsSection() {
-  const pinRef = useRef(null);
-  const trackRef = useRef(null);
   const ringRef = useRef(null);
+  const { sectionRef, trackRef } = useHorizontalScroll("projects-horizontal");
 
-  useGSAP(
-    () => {
-      const track = trackRef.current;
-      const pin = pinRef.current;
-
-      gsap.to(ringRef.current, {
-        rotate: 360,
-        duration: 20,
-        repeat: -1,
-        ease: "none",
-      });
-
-      const getScrollDistance = () =>
-        Math.max(track.scrollWidth - window.innerWidth, 0);
-
-      gsap.to(track, {
-        x: () => -getScrollDistance(),
-        ease: "none",
-        scrollTrigger: {
-          id: "projects-horizontal",
-          trigger: pin,
-          start: "top top",
-          end: () => `+=${getScrollDistance()}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-      const imgs = Array.from(track.querySelectorAll("img"));
-      const refresh = () => ScrollTrigger.refresh();
-      imgs.forEach((img) => {
-        if (!img.complete) img.addEventListener("load", refresh, { once: true });
-      });
-      window.addEventListener("load", refresh);
-
-      return () => window.removeEventListener("load", refresh);
-    },
-    { scope: pinRef }
-  );
+  useGSAP(() => {
+    gsap.to(ringRef.current, {
+      rotate: 360,
+      duration: 20,
+      repeat: -1,
+      ease: "none",
+    });
+  }, []);
 
   return (
     <>
-      {/* ===================== INTRO ===================== */}
-      <section id="projects" className="relative flex min-h-screen items-center bg-background px-[6vw] transition-colors duration-300">
+      <section
+        id="projects"
+        className="relative flex min-h-screen items-center bg-background px-[6vw] transition-colors duration-300"
+      >
         <div className="grid w-full items-center gap-16 md:grid-cols-2">
           <div>
             <p className="mb-3 font-poppins text-sm text-foreground/50">
@@ -83,19 +48,21 @@ export function ProjectsSection() {
         </div>
       </section>
 
-      {/* ============ PINNED HORIZONTAL PROJECTS ============ */}
+      {/* Sticky horizontal scrub — height reserved in CSS/JS (no GSAP pin = less CLS) */}
       <section
-        ref={pinRef}
-        className="projects-pin relative h-screen overflow-hidden bg-background transition-colors duration-300"
+        ref={sectionRef}
+        className="projects-scroll relative min-h-[200vh] bg-background transition-colors duration-300"
       >
-        <div
-          ref={trackRef}
-          className="projects-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] md:pl-[50vw] pr-[40vw] md:pr-[50vw]"
-        >
-          {PROJECTS.map((p) => (
-            <ProjectCard key={p.slug} {...p} />
-          ))}
-          <ProjectCard moreProjects={true} />
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <div
+            ref={trackRef}
+            className="projects-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] pr-[40vw] md:pl-[50vw] md:pr-[50vw] will-change-transform"
+          >
+            {PROJECTS.map((p) => (
+              <ProjectCard key={p.slug} {...p} />
+            ))}
+            <ProjectCard moreProjects />
+          </div>
         </div>
       </section>
     </>
@@ -143,16 +110,16 @@ function CircularBadge({ ringRef }) {
 }
 
 function ProjectCard({ slug, title, stack, tag, image, moreProjects }) {
-  return (
-    moreProjects ? (
-      <a
-        href="https://github.com/fayzan101"
-        target="_blank"
-        className="group font-pm flex lg:h-[70vh] h-[30vh] [writing-mode:vertical-lr] md:text-3xl text-lg items-center justify-center rotate-180 w-[15vw] max-w-[340px] border-4 bg-transparent border-foreground shrink-0 flex-col gap-6 hover:bg-foreground transition-colors duration-300 text-foreground/80 hover:text-background font-semibold"
-      >
-        View More On Github 
-      </a>
-    ): (
+  return moreProjects ? (
+    <a
+      href="https://github.com/fayzan101"
+      target="_blank"
+      rel="noreferrer"
+      className="group font-pm flex h-[30vh] w-[15vw] max-w-[340px] shrink-0 rotate-180 flex-col items-center justify-center gap-6 border-4 border-foreground bg-transparent text-lg font-semibold text-foreground/80 transition-colors duration-300 [writing-mode:vertical-lr] hover:bg-foreground hover:text-background md:text-3xl lg:h-[70vh]"
+    >
+      View More On Github
+    </a>
+  ) : (
     <Link
       href={`/projects/${slug}`}
       className="group flex w-[85vw] max-w-[640px] shrink-0 flex-col gap-6 md:w-[46vw]"
@@ -161,7 +128,9 @@ function ProjectCard({ slug, title, stack, tag, image, moreProjects }) {
         <img
           src={image}
           alt={title}
-          className="h-full w-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          width={1280}
+          height={800}
+          className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           draggable={false}
         />
       </div>
@@ -169,15 +138,12 @@ function ProjectCard({ slug, title, stack, tag, image, moreProjects }) {
         <h3 className="font-pm text-2xl font-semibold text-foreground transition-colors group-hover:text-primary">
           {title}
         </h3>
-        <p className="mt-1 font-poppins text-sm text-foreground/60">
-          {stack}
-        </p>
+        <p className="mt-1 font-poppins text-sm text-foreground/60">{stack}</p>
         <div className="mt-3 flex items-center gap-2 font-poppins text-sm text-foreground/80">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />
           {tag}
         </div>
       </div>
     </Link>
-    )
   );
 }

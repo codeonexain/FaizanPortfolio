@@ -2,11 +2,9 @@
 
 import { useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SiFlutter, SiNextdotjs, SiShopify, SiNodedotjs } from "react-icons/si";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 
 const SERVICES = [
   {
@@ -48,43 +46,17 @@ const SERVICES = [
 ];
 
 export function ServicesSection() {
-  const pinRef = useRef(null);
-  const trackRef = useRef(null);
   const ringRef = useRef(null);
+  const { sectionRef, trackRef } = useHorizontalScroll("services-horizontal");
 
-  useGSAP(
-    () => {
-      const track = trackRef.current;
-      const pin = pinRef.current;
-
-      gsap.to(ringRef.current, {
-        rotate: 360,
-        duration: 20,
-        repeat: -1,
-        ease: "none",
-      });
-
-      const getScrollDistance = () =>
-        Math.max(track.scrollWidth - window.innerWidth, 0);
-
-      gsap.to(track, {
-        x: () => -getScrollDistance(),
-        ease: "none",
-        scrollTrigger: {
-          id: "services-horizontal",
-          trigger: pin,
-          start: "top top",
-          end: () => `+=${getScrollDistance()}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 1,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    },
-    { scope: pinRef }
-  );
+  useGSAP(() => {
+    gsap.to(ringRef.current, {
+      rotate: 360,
+      duration: 20,
+      repeat: -1,
+      ease: "none",
+    });
+  }, []);
 
   return (
     <>
@@ -116,40 +88,42 @@ export function ServicesSection() {
       </section>
 
       <section
-        ref={pinRef}
-        className="services-pin relative h-screen overflow-hidden bg-background transition-colors duration-300"
+        ref={sectionRef}
+        className="services-scroll relative min-h-[200vh] bg-background transition-colors duration-300"
       >
-        <div
-          ref={trackRef}
-          className="services-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] md:pl-[50vw] pr-[40vw] md:pr-[50vw]"
-        >
-          {SERVICES.map((service) => (
-            <ServiceCard key={service.title} {...service} />
-          ))}
-          <a
-            href="/"
-            onClick={(e) => {
-              e.preventDefault();
-              const el = document.getElementById("contact");
-              if (!el) return;
-              const navbar = document.querySelector("nav");
-              const navbarHeight = navbar ? navbar.offsetHeight : 80;
-              const top =
-                el.getBoundingClientRect().top +
-                window.pageYOffset -
-                navbarHeight -
-                10;
-              window.scrollTo({ top, behavior: "smooth" });
-              window.history.replaceState(
-                null,
-                "",
-                window.location.pathname + window.location.search
-              );
-            }}
-            className="group font-pm flex h-[30vh] w-[15vw] max-w-[340px] shrink-0 rotate-180 flex-col items-center justify-center gap-6 border-4 border-foreground bg-transparent text-lg font-semibold text-foreground/80 transition-colors duration-300 [writing-mode:vertical-lr] hover:bg-foreground hover:text-background md:text-3xl lg:h-[70vh]"
+        <div className="sticky top-0 h-screen overflow-hidden">
+          <div
+            ref={trackRef}
+            className="services-track flex h-full w-max items-center gap-10 px-[8vw] pl-[40vw] pr-[40vw] md:pl-[50vw] md:pr-[50vw] will-change-transform"
           >
-            Let&apos;s Work Together
-          </a>
+            {SERVICES.map((service) => (
+              <ServiceCard key={service.title} {...service} />
+            ))}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                const el = document.getElementById("contact");
+                if (!el) return;
+                const navbar = document.querySelector("nav");
+                const navbarHeight = navbar ? navbar.offsetHeight : 80;
+                const top =
+                  el.getBoundingClientRect().top +
+                  window.pageYOffset -
+                  navbarHeight -
+                  10;
+                window.scrollTo({ top, behavior: "smooth" });
+                window.history.replaceState(
+                  null,
+                  "",
+                  window.location.pathname + window.location.search
+                );
+              }}
+              className="group font-pm flex h-[30vh] w-[15vw] max-w-[340px] shrink-0 rotate-180 flex-col items-center justify-center gap-6 border-4 border-foreground bg-transparent text-lg font-semibold text-foreground/80 transition-colors duration-300 [writing-mode:vertical-lr] hover:bg-foreground hover:text-background md:text-3xl lg:h-[70vh]"
+            >
+              Let&apos;s Work Together
+            </a>
+          </div>
         </div>
       </section>
     </>
