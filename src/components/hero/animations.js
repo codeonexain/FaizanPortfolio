@@ -3,19 +3,26 @@ export const container = {
   hidden: {},
   show: {
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
+      staggerChildren: 0.08,
+      delayChildren: 0,
     },
   },
 };
 
+/** Soft rise — keep opacity visible so LCP isn't delayed by fade-in */
 export const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 1, y: 16 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
+};
+
+/** Hero name / LCP text — no enter animation (paint immediately) */
+export const fadeUpInstant = {
+  hidden: { opacity: 1, y: 0 },
+  show: { opacity: 1, y: 0 },
 };
 
 export const slideInLeft = {

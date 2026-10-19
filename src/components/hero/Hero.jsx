@@ -36,14 +36,12 @@ function FloatingBadge({ label, className, delay = 0 }) {
 
 export default function Hero() {
   const size = useBreakpoint();
-  
-  if (size === undefined) return null;
-  const isSmall = size === "sm" || size === "md" ;
+  const isSmall = size === "sm" || size === "md";
 
   return (
     <section className="relative w-full overflow-hidden bg-background text-foreground transition-colors duration-300 px-6 pt-16 pb-0 sm:px-10 lg:px-16 mt-16">
       <div className="mx-auto flex flex-col items-center">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_auto_1fr] min-h-[30rem]">
+        <div className="grid w-full min-h-[32rem] grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_auto_1fr]">
         {/* <FloatingBadge label="React" className="hidden lg:block top-24 left-30" delay={0} />
         <FloatingBadge label="Node.js" className="hidden lg:block top-1/2 right-28" delay={1.2} />
         <FloatingBadge label="TypeScript" className="hidden lg:block bottom-32 left-16" delay={2} /> */}

@@ -200,7 +200,11 @@ export default function Navbar() {
       : {
         top: MARGIN,
         left: MARGIN,
-        width: Math.max(viewport.w - MARGIN * 3, BAR_HEIGHT),
+        // Avoid 0→full-width jump before measure (big CLS)
+        width:
+          viewport.w > 0
+            ? Math.max(viewport.w - MARGIN * 3, BAR_HEIGHT)
+            : `calc(100vw - ${MARGIN * 3}px)`,
         height: BAR_HEIGHT,
         borderRadius: 999,
       };

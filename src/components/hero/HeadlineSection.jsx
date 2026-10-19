@@ -2,7 +2,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { hollowText } from "./constants";
-import { container, fadeUp, zoomOut } from "./animations";
+import { container, fadeUp, fadeUpInstant, zoomOut } from "./animations";
 
 function ScrollingText({
   texts = ["FULL STACK DEVELOPER", "UI/UX DESIGNER", "CREATIVE CODER"],
@@ -165,9 +165,9 @@ function AnimatedText({ text, className = "", mouseFollow = false, dragging = fa
         }
 
         return (
-          <motion.button
+          <motion.span
             key={index}
-            className="inline-block cursor-pointer"
+            className="inline-block"
             whileHover={dragging ? {} : {
               y: -8,
               transition: { type: "spring", duration: 0.1, stiffness: 400, damping: 10 },
@@ -182,7 +182,7 @@ function AnimatedText({ text, className = "", mouseFollow = false, dragging = fa
             whileDrag={{ scale: 1.1 }}
           >
             {char}
-          </motion.button>
+          </motion.span>
         );
       })}
     </motion.span>
@@ -230,7 +230,7 @@ export function HeadlineSection() {
       </motion.p>
 
       <motion.h1
-        variants={fadeUp}
+        variants={fadeUpInstant}
         className="hero-name -mt-2 select-none font-wed text-[6rem] sm:text-[8rem] md:text-[12.5rem] z-0 font-black leading-[0.85] [paint-order:stroke_fill]"
       >
         <AnimatedText text="FAIZAN" mouseFollow={true} />
