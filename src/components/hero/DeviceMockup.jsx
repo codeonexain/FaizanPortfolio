@@ -21,13 +21,13 @@
 
   function TabStrip({ activeTab, setActiveTab, layoutId }) {
     return (
-      <div className="flex flex-wrap sm:gap-1.5 rounded-md justify-between bg-[var(--color-hover-bg)] p-1 sm:text-xs text-[10px]! font-bold">
+      <div className="flex flex-wrap justify-center gap-1 rounded-md bg-[var(--color-hover-bg)] p-1 sm:gap-1.5 sm:text-xs text-[10px]! font-bold">
         {tabs.map((tab, i) => (
           <button
             key={tab}
             type="button"
             onClick={() => setActiveTab(i)}
-            className="relative rounded px-2.5 py-1 text-[var(--color-foreground)]/70 transition-colors"
+            className="relative rounded px-2 py-1 text-[var(--color-foreground)]/70 transition-colors sm:px-2.5"
             style={{
               color: activeTab === i ? "var(--color-primary)" : undefined,
             }}

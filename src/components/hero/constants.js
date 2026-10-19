@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
 import { FaLinkedin, FaGithub, FaWhatsapp } from "react-icons/fa";
+import { GrOracle } from "react-icons/gr";
 import {
   SiHtml5,
   SiCss,
@@ -8,32 +9,44 @@ import {
   SiNextdotjs,
   SiTypescript,
   SiTailwindcss,
-  SiFramer,
-  SiTanstack,
+  SiAngular,
+  SiBootstrap,
   SiNodedotjs,
-  SiPrisma,
+  SiNestjs,
   SiExpress,
-  SiGraphql,
+  SiDjango,
+  SiFastapi,
+  SiGo,
+  SiLaravel,
+  SiSpringboot,
+  SiFlutter,
+  SiExpo,
   SiMongodb,
   SiPostgresql,
+  SiSqlite,
+  SiMysql,
   SiRedis,
+  SiPython,
+  SiOpenjdk,
+  SiCplusplus,
+  SiC,
+  SiDart,
+  SiPhp,
+  SiRust,
   SiDocker,
+  SiLinux,
   SiGit,
   SiGithub,
-  SiFigma,
   SiPostman,
-  SiVercel,
-  SiCloudinary,
-  SiUnity,
-  SiPython,
-  SiCplusplus,
-  SiAxios,
+  SiNginx,
+  SiJenkins,
   SiShopify,
-  SiMysql,
-  SiC
+  SiFirebase,
 } from "react-icons/si";
 
-import { VscVscode } from "react-icons/vsc";
+function skill(icon, label, color, description, highlights) {
+  return { icon, label, color, description, highlights };
+}
 
 export const stats = [
   { number: "20+", label: "Projects shipped" },
@@ -52,427 +65,64 @@ export const socials = [
 export const hollowText =
   "text-transparent [-webkit-text-stroke:1px_theme(colors.foreground)] [paint-order:stroke_fill]";
 
+/** Skills from old portfolio — same DeviceMockup styling, real brand icons */
 export const stacks = {
   Frontend: [
-    {
-      icon: SiHtml5,
-      label: "HTML5",
-      color: "#E34F26",
-      description:
-        "I use HTML5 as the structural foundation of the web interfaces I build, especially when creating responsive and accessible layouts.",
-      highlights: [
-        "Used across my web projects",
-        "Semantic page structure",
-        "Foundation for responsive UIs",
-      ],
-    },
-    {
-      icon: SiCss,
-      label: "CSS3",
-      color: "#1572B6",
-      description:
-        "I use CSS to control the visual structure and responsiveness of my interfaces, particularly when building and customizing client-facing storefronts.",
-      highlights: [
-        "Responsive layouts",
-        "Custom storefront styling",
-        "UI customization",
-      ],
-    },
-    {
-      icon: SiJavascript,
-      label: "JavaScript",
-      color: "#F7DF1E",
-      description:
-        "JavaScript is one of my primary development languages. I use it to build interactive frontend features and customize Shopify storefronts.",
-      highlights: [
-        "Frontend interactivity",
-        "Shopify development",
-        "ES6+ development",
-      ],
-    },
-    {
-      icon: SiTypescript,
-      label: "TypeScript",
-      color: "#3178C6",
-      description:
-        "I use TypeScript heavily in my Next.js projects to build reusable components and keep larger frontend applications structured and maintainable.",
-      highlights: [
-        "Reusable components",
-        "Next.js development",
-        "Type-safe application code",
-      ],
-    },
-    {
-      icon: SiReact,
-      label: "React",
-      color: "#61DAFB",
-      description:
-        "I use React to build reusable frontend components and interactive interfaces, including dashboards and portals like WorkPulse AI.",
-      highlights: [
-        "Production React UIs",
-        "Reusable UI components",
-        "Interactive interfaces",
-      ],
-    },
-    {
-      icon: SiNextdotjs,
-      label: "Next.js",
-      color: "#000000",
-      description:
-        "I use Next.js professionally to build management portals and full-stack web applications, including authentication, role-based access, API integration, and reusable components.",
-      highlights: [
-        "Used at Halcon System",
-        "Built management portals",
-        "App Router & REST APIs",
-      ],
-    },
-    {
-      icon: SiTailwindcss,
-      label: "Tailwind CSS",
-      color: "#06B6D4",
-      description:
-        "I use Tailwind CSS to build responsive interfaces quickly while keeping styling consistent across my Next.js and React applications.",
-      highlights: [
-        "Used in professional projects",
-        "Responsive UI development",
-        "Reusable styling patterns",
-      ],
-    },
-    {
-      icon: SiFramer,
-      label: "Framer Motion",
-      color: "#0055FF",
-      description:
-        "I use Framer Motion when I need polished animations and interactive transitions in React-based interfaces.",
-      highlights: [
-        "React animations",
-        "UI transitions",
-        "Interactive experiences",
-      ],
-    },
-    {
-      icon: SiShopify,
-      label: "Shopify Liquid",
-      color: "#7AB55C",
-      description:
-        "I use Shopify Liquid professionally to customize storefronts, create reusable sections and templates, and implement client-specific frontend experiences.",
-      highlights: [
-        "Used professionally at Veriton Tech",
-        "Custom Shopify storefronts",
-        "Reusable sections & templates",
-      ],
-    },
-    {
-      icon: SiTanstack,
-      label: "TanStack Query",
-      color: "#FF4154",
-      description:
-        "I use TanStack Query for managing server state, API requests, caching, and synchronization in React applications.",
-      highlights: [
-        "Server-state management",
-        "API data fetching",
-        "Client-side caching",
-      ],
-    },
+    skill(SiReact, "React", "#61DAFB", "Component-driven UIs for dashboards, portals, and product frontends.", ["Production React UIs", "Reusable components", "Interactive interfaces"]),
+    skill(SiNextdotjs, "Next.js", "#000000", "Full-stack web apps with App Router, SSR/SEO, and API routes.", ["Management portals", "App Router", "Production deploys"]),
+    skill(SiAngular, "Angular", "#DD0031", "Structured SPA work including control-plane UIs for security tooling.", ["Component architecture", "TypeScript apps", "Enterprise-style UIs"]),
+    skill(SiTypescript, "TypeScript", "#3178C6", "Type-safe frontends and shared contracts across the stack.", ["Reusable components", "Next.js apps", "Safer refactors"]),
+    skill(SiJavascript, "JavaScript", "#F7DF1E", "Core language for interactive UI and Shopify customization.", ["ES6+", "Browser APIs", "Storefront scripts"]),
+    skill(SiTailwindcss, "Tailwind", "#06B6D4", "Utility-first styling for fast, consistent responsive layouts.", ["Design systems", "Responsive UI", "Rapid iteration"]),
+    skill(SiBootstrap, "Bootstrap", "#7952B3", "Component toolkit for solid layouts when a classic grid helps ship faster.", ["Responsive grids", "UI scaffolding", "Cross-browser basics"]),
+    skill(SiHtml5, "HTML", "#E34F26", "Semantic structure for accessible, crawlable pages.", ["Semantic markup", "Accessibility", "SEO-friendly structure"]),
+    skill(SiCss, "CSS", "#1572B6", "Layout, motion, and visual polish across web and storefronts.", ["Responsive CSS", "Custom themes", "Modern layouts"]),
   ],
 
   Backend: [
-    {
-      icon: SiNodedotjs,
-      label: "Node.js",
-      color: "#339933",
-      description:
-        "I use Node.js to build the server-side applications and APIs behind my full-stack projects, including SaaS and e-commerce backends.",
-      highlights: [
-        "Node API backends",
-        "REST API development",
-        "JavaScript backend development",
-      ],
-    },
-    {
-      icon: SiExpress,
-      label: "Express.js",
-      color: "#000000",
-      description:
-        "I use Express.js to structure backend APIs and business logic, for production REST services and client products.",
-      highlights: [
-        "Production REST APIs",
-        "Backend routing",
-        "Modular API architecture",
-      ],
-    },
-    {
-      icon: SiPrisma,
-      label: "Prisma",
-      color: "#0C344B",
-      description:
-        "I use Prisma for type-safe database access in my TypeScript backend projects and for structuring relational data access.",
-      highlights: [
-        "Type-safe database access",
-        "TypeScript backends",
-        "Database schema management",
-      ],
-    },
-    {
-      icon: SiGraphql,
-      label: "GraphQL",
-      color: "#E10098",
-      description:
-        "I have worked with GraphQL as part of my backend and API development toolkit, alongside my primary experience with REST APIs.",
-      highlights: [
-        "API development knowledge",
-        "Typed API architecture",
-        "Alternative to REST",
-      ],
-    },
-    {
-      icon: SiNodedotjs,
-      label: "REST APIs",
-      color: "#339933",
-      description:
-        "REST APIs are a major part of my development work. I have built and integrated APIs for authentication, management portals, e-commerce features, and external services.",
-      highlights: [
-        "Built Express REST APIs",
-        "Integrated APIs with Next.js",
-        "Authentication & authorization",
-      ],
-    },
+    skill(SiNodedotjs, "Node.js", "#339933", "Server-side JavaScript for APIs and full-stack services.", ["REST APIs", "SaaS backends", "Realtime services"]),
+    skill(SiNestjs, "NestJS", "#E0234E", "Modular Node frameworks for structured production APIs.", ["Auth & roles", "Scalable modules", "Enterprise patterns"]),
+    skill(SiExpress, "Express", "#000000", "Lightweight routing and middleware for REST services.", ["API routing", "Middleware", "Client product backends"]),
+    skill(SiDjango, "Django", "#092E20", "Python web framework for structured server applications.", ["Batteries-included", "ORM workflows", "Admin tooling"]),
+    skill(SiFastapi, "FastAPI", "#009688", "High-performance Python APIs for analytics and services.", ["WorkPulse AI APIs", "Typed endpoints", "Async-friendly"]),
+    skill(SiGo, "Go", "#00ADD8", "Efficient backend services when performance and simplicity matter.", ["APIs & tooling", "Concurrency", "Cloud-friendly services"]),
+    skill(SiLaravel, "Laravel", "#FF2D20", "PHP SaaS backends including multi-tenant deployments.", ["Multi-tenant SaaS", "Eloquent & queues", "Dockerized APIs"]),
+    skill(SiSpringboot, "Spring Boot", "#6DB33F", "Java backends for policy-heavy systems like zero-trust simulators.", ["Security services", "PostgreSQL apps", "Docker compose"]),
+  ],
+
+  Mobile: [
+    skill(SiFlutter, "Flutter", "#02569B", "Cross-platform mobile apps shipped to Google Play.", ["Orio OMS", "Realtime tracking", "Firebase integration"]),
+    skill(SiExpo, "Expo", "#000020", "React Native tooling for faster mobile iteration when the stack fits.", ["Mobile workflows", "Rapid prototyping", "Shared JS skills"]),
   ],
 
   Databases: [
-    {
-      icon: SiMongodb,
-      label: "MongoDB",
-      color: "#47A248",
-      description:
-        "I use MongoDB alongside PostgreSQL for document-oriented and flexible application data.",
-      highlights: [
-        "Used in shipped apps",
-        "Product & user data",
-        "Orders & reviews",
-      ],
-    },
-    {
-      icon: SiMysql,
-      label: "MySQL",
-      color: "#4479A1",
-      description:
-        "I work with MySQL as part of my database toolkit for relational data and SQL-based application development.",
-      highlights: [
-        "Relational database experience",
-        "SQL-based data management",
-        "Backend data storage",
-      ],
-    },
-    {
-      icon: SiPostgresql,
-      label: "PostgreSQL",
-      color: "#4169E1",
-      description:
-        "I use PostgreSQL in my TypeScript backend work when building applications around relational data and structured database models.",
-      highlights: [
-        "Relational data modeling",
-        "Backend integration",
-        "Structured application data",
-      ],
-    },
-    {
-      icon: SiRedis,
-      label: "Redis",
-      color: "#DC382D",
-      description:
-        "I use Redis when an application requires fast in-memory data access, particularly for caching and temporary application state.",
-      highlights: [
-        "Caching",
-        "Fast data access",
-        "Backend infrastructure",
-      ],
-    },
+    skill(SiPostgresql, "PostgreSQL", "#4169E1", "Primary relational database for production backends.", ["Relational modeling", "SaaS data", "Transactional workloads"]),
+    skill(SiMongodb, "MongoDB", "#47A248", "Document store for flexible product and user data.", ["Flexible schemas", "App data", "JSON-friendly docs"]),
+    skill(SiSqlite, "SQLite", "#003B57", "Embedded SQL for local tools, prototypes, and lightweight apps.", ["Local persistence", "Lightweight apps", "Dev tooling"]),
+    skill(SiMysql, "MySQL", "#4479A1", "Classic relational SQL for backends and CMS-style data.", ["SQL queries", "Relational data", "Legacy + modern apps"]),
+    skill(SiRedis, "Redis", "#DC382D", "In-memory cache and fast ephemeral state.", ["Caching", "Sessions", "Queues & rate limits"]),
+    skill(GrOracle, "Oracle", "#F80000", "Enterprise relational database experience from coursework and projects.", ["SQL", "Enterprise DBs", "Schema design"]),
   ],
 
   Languages: [
-    {
-      icon: SiJavascript,
-      label: "JavaScript",
-      color: "#F7DF1E",
-      description:
-        "JavaScript is one of my main programming languages and is central to my React, Next.js, Node.js, and Shopify development work.",
-      highlights: [
-        "React & Next.js",
-        "Node.js",
-        "Shopify Liquid projects",
-      ],
-    },
-    {
-      icon: SiTypescript,
-      label: "TypeScript",
-      color: "#3178C6",
-      description:
-        "TypeScript is my preferred choice for larger frontend applications where I want stronger type safety and maintainable component architecture.",
-      highlights: [
-        "Next.js applications",
-        "Reusable components",
-        "Type-safe development",
-      ],
-    },
-    {
-      icon: SiCplusplus,
-      label: "C++",
-      color: "#00599C",
-      description:
-        "I use C++ for systems and DSA projects, including games and compression tooling.",
-      highlights: [
-        "Systems & DSA projects",
-        "Performance-focused code",
-        "Native tooling",
-      ],
-    },
-    {
-      icon: SiC,
-      label: "C",
-      color: "#A8B9CC",
-      description:
-        "I have experience with C programming from my Computer Science studies, where I learned fundamental programming concepts and low-level data manipulation.",
-      highlights: [
-        "Computer Science studies",
-        "Low-level programming",
-        "Data structures & algorithms",
-      ],
-    },
-    {
-      icon: SiPython,
-      label: "Python",
-      color: "#3776AB",
-      description:
-        "Python is one of the programming languages I have developed experience with through my Computer Science studies and programming work.",
-      highlights: [
-        "Computer Science studies",
-        "General programming",
-        "Problem solving",
-      ],
-    },
+    skill(SiPython, "Python", "#3776AB", "Scripting, APIs, and AI-adjacent services with FastAPI.", ["FastAPI services", "Automation", "Data tooling"]),
+    skill(SiOpenjdk, "Java", "#007396", "JVM language for Spring Boot and systems coursework.", ["Spring Boot", "OOP", "Backend services"]),
+    skill(SiCplusplus, "C++", "#00599C", "Systems and DSA work where performance matters.", ["DSA", "Native tooling", "Performance code"]),
+    skill(SiC, "C", "#A8B9CC", "Low-level fundamentals from Computer Science studies.", ["Memory basics", "Algorithms", "Systems intro"]),
+    skill(SiDart, "Dart", "#0175C2", "Language behind Flutter apps shipped to production.", ["Flutter apps", "Null safety", "Mobile UI logic"]),
+    skill(SiPhp, "PHP", "#777BB4", "Server language for Laravel multi-tenant SaaS work.", ["Laravel", "SaaS APIs", "Server rendering"]),
+    skill(SiRust, "Rust", "#000000", "Systems language explored for safe, fast tooling.", ["Systems interest", "Safety-focused code", "Learning projects"]),
   ],
 
   Tools: [
-    {
-      icon: SiGit,
-      label: "Git",
-      color: "#F05032",
-      description:
-        "I use Git throughout my development workflow to manage source code, track changes, work with branches, and collaborate with other developers.",
-      highlights: [
-        "Version control",
-        "Branch-based development",
-        "Team collaboration",
-      ],
-    },
-    {
-      icon: SiGithub,
-      label: "GitHub",
-      color: "#181717",
-      description:
-        "I use GitHub to host my projects, manage repositories, collaborate with teams, and maintain my development work.",
-      highlights: [
-        "Project repositories",
-        "Team collaboration",
-        "Source code management",
-      ],
-    },
-    {
-      icon: VscVscode,
-      label: "VS Code",
-      color: "#007ACC",
-      description:
-        "VS Code is my primary development environment for building frontend, backend, and full-stack applications.",
-      highlights: [
-        "Daily development environment",
-        "Frontend & backend work",
-        "Integrated development workflow",
-      ],
-    },
-    {
-      icon: SiPostman,
-      label: "Postman",
-      color: "#FF6C37",
-      description:
-        "I use Postman to test and debug REST APIs while developing backend services and integrating them with frontend applications.",
-      highlights: [
-        "REST API testing",
-        "Endpoint debugging",
-        "API development workflow",
-      ],
-    },
-    {
-      icon: SiCloudinary,
-      label: "Cloudinary",
-      color: "#F58220",
-      description:
-        "I use cloud media services when products need image uploads and CDN-backed assets.",
-      highlights: [
-        "Used in shipped apps",
-        "Media uploads",
-        "Cloud media management",
-      ],
-    },
-    {
-      icon: SiAxios,
-      label: "Axios",
-      color: "#5A29E4",
-      description:
-        "I use Axios to connect frontend applications with backend and external APIs, handling requests and responses between application layers.",
-      highlights: [
-        "Frontend API communication",
-        "REST API requests",
-        "External API integration",
-      ],
-    },
-    {
-      icon: SiVercel,
-      label: "Vercel",
-      color: "#000000",
-      description:
-        "I use Vercel to deploy and host modern frontend and Next.js applications.",
-      highlights: [
-        "Next.js deployments",
-        "Production hosting",
-        "Frontend deployment",
-      ],
-    },
-    {
-      icon: SiFigma,
-      label: "Figma",
-      color: "#F24E1E",
-      description:
-        "I use Figma when working with UI designs and translating design concepts into responsive frontend implementations.",
-      highlights: [
-        "UI implementation",
-        "Design-to-code workflow",
-        "Frontend planning",
-      ],
-    },
-    {
-      icon: SiDocker,
-      label: "Docker",
-      color: "#2496ED",
-      description:
-        "I use Docker to containerize applications and create consistent environments between development and deployment.",
-      highlights: [
-        "Application containers",
-        "Consistent environments",
-        "Deployment workflows",
-      ],
-    },
-    {
-      icon: SiUnity,
-      label: "Unity",
-      color: "#000000",
-      description:
-        "I use Unity for personal game-development projects, experimenting with 3D gameplay systems, player controllers, interactions, and puzzle mechanics.",
-      highlights: [
-        "3D game development",
-        "Gameplay systems",
-        "Interactive prototypes",
-      ],
-    },
-  ]
+    skill(SiDocker, "Docker", "#2496ED", "Containers for consistent local and production environments.", ["Compose stacks", "Deploy consistency", "Service isolation"]),
+    skill(SiLinux, "Linux", "#FCC624", "Day-to-day server and development environment.", ["Servers", "CLI workflows", "Deploy targets"]),
+    skill(SiGit, "Git", "#F05032", "Source control across every project and team workflow.", ["Branching", "Reviews", "History"]),
+    skill(SiGithub, "GitHub", "#181717", "Host repositories, pull requests, and collaborate on shipped work.", ["Open source", "CI hooks", "Team collab"]),
+    skill(SiPostman, "Postman", "#FF6C37", "API exploration and debugging while building backends.", ["Endpoint testing", "Collections", "Auth flows"]),
+    skill(SiNginx, "Nginx", "#009639", "Reverse proxy and static hosting in production setups.", ["Reverse proxy", "TLS termination", "Static assets"]),
+    skill(SiJenkins, "Jenkins", "#D24939", "CI automation for build and deploy pipelines.", ["Pipelines", "Automation", "Build agents"]),
+    skill(SiShopify, "Shopify", "#7AB55C", "Custom storefronts and Liquid themes for live brands.", ["Clean Fuel Crew", "Theme work", "Commerce UX"]),
+    skill(SiFirebase, "Firebase", "#FFCA28", "Auth, realtime data, and mobile backend services.", ["Auth", "Firestore", "Mobile backends"]),
+  ],
 };
