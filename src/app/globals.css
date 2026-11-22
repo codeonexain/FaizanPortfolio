@@ -46,7 +46,7 @@ html {
   src: url('/fonts/BricolageGrotesque.ttf') format('truetype');
   font-weight: 200 800;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 
 /* Protest Guerrilla */
@@ -55,7 +55,7 @@ html {
   src: url('/fonts/ProtestGuerrilla-Regular.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 
 /* Raleway */
@@ -64,7 +64,7 @@ html {
   src: url('/fonts/Raleway.ttf') format('truetype');
   font-weight: 100 900;
   font-style: normal;
-  font-display: optional;
+  font-display: swap;
 }
 
 @font-face {
@@ -72,13 +72,15 @@ html {
   src: url('/fonts/Raleway-Italic.ttf') format('truetype');
   font-weight: 100 900;
   font-style: italic;
-  font-display: optional;
+  font-display: swap;
 }
 
-/* Hero display — preloaded; swap only if already cached/preloaded */
+/* Hero display — must load on prod (fallback sans + stroke looks hollow) */
 @font-face {
   font-family: 'Wedges';
-  src: url('/fonts/Wedges.ttf') format('truetype');
+  src:
+    url('/fonts/Wedges.woff') format('woff'),
+    url('/fonts/Wedges.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

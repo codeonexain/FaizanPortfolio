@@ -97,9 +97,9 @@ export default function RootLayout({ children }) {
       <head>
         <link
           rel="preload"
-          href="/fonts/Wedges.ttf"
+          href="/fonts/Wedges.woff"
           as="font"
-          type="font/ttf"
+          type="font/woff"
           crossOrigin="anonymous"
         />
         <link
