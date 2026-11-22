@@ -4,6 +4,7 @@ export const links = [
   "Services",
   "Projects",
   "Education",
+  "Team",
   "Blog",
   "Contact",
 ];

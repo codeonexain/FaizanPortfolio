@@ -23,6 +23,7 @@ const SECTION_LINKS = [
   { label: "About", id: "about" },
   { label: "Services", id: "services" },
   { label: "Projects", id: "projects" },
+  { label: "Team", id: "team" },
   { label: "Contact", id: "contact" },
 ];
 
