@@ -21,9 +21,9 @@ const TEAM = [
   {
     name: "Laiba Khan",
     role: "Creative Technologist",
-    focus: "Full-stack · Databases · Systems",
+    focus: "Design · Code · Interaction",
     blurb:
-      "Bridges design and engineering — turning concepts into interactive systems. FAST NUCES CS student shipping Laravel apps, C# workflows, and data-heavy products with craft and clarity.",
+      "Creative technologist who blends design and code to build interactive digital experiences.",
     image: "/team/laiba-khan.jpg",
     href: "https://www.linkedin.com/in/laibakhan8/",
     linkLabel: "LinkedIn",
