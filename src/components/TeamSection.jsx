@@ -7,39 +7,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 
 const TEAM = [
-  {
-    name: "Syed Hur Ali Rizvi",
-    role: "Full Stack Developer",
-    focus: "MERN · Next.js · Shopify",
-    blurb:
-      "Builds modern, scalable apps end-to-end — from React storefronts to Node APIs — with a bias for shipping clean, production-ready product.",
-    image: "/team/hur-ali.jpg",
-    href: "https://www.linkedin.com/in/syed-hur-ali-rizvi/",
-    linkLabel: "LinkedIn",
-    icon: FaLinkedin,
-  },
-  {
-    name: "Laiba Khan",
-    role: "Creative Technologist",
-    focus: "Design · Code · Interaction",
-    blurb:
-      "Creative technologist who blends design and code to build interactive digital experiences.",
-    image: "/team/laiba-khan.jpg",
-    href: "https://www.linkedin.com/in/laibakhan8/",
-    linkLabel: "LinkedIn",
-    icon: FaLinkedin,
-  },
-  {
-    name: "Sathsara",
-    role: "Digital Reality Developer",
-    focus: "Full-stack · Laravel · React",
-    blurb:
-      "Crafts modern web applications and digital experiences — clean architecture, sharp UX, and code that holds up beyond the demo.",
-    image: "/team/sathsara.jpg",
-    href: "https://github.com/sathsara-dev",
-    linkLabel: "GitHub",
-    icon: FaGithub,
-  },
+  
+  
 ];
 
 export function TeamSection() {
