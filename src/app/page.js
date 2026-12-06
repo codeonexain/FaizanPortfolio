@@ -5,7 +5,6 @@ import { AboutMe } from "@/components/AboutMe";
 import { ServicesSection } from "@/components/ServicesSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { DarkJourneySection } from "@/components/DarkJourneySection";
-import { TeamSection } from "@/components/TeamSection";
 import { DevLogSection } from "@/components/DevLogSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
@@ -62,7 +61,6 @@ export default function Home() {
         <ServicesSection />
         <DarkJourneySection />
         <ExperienceSection />
-        <TeamSection />
         <DevLogSection />
         <ContactSection />
       </main>
